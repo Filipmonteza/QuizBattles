@@ -32,7 +32,7 @@ namespace QuizBattle.Application.Services
             CancellationToken ct = default)
         {
             var cmd = new StartQuizCommand(questionCount, category, difficulty);
-            return _start.Handle(cmd, ct);
+            return _start.HandleAsync(cmd, ct);
         }
 
         public Task<AnswerQuestionResult> AnswerAsync(

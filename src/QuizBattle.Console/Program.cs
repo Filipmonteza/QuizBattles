@@ -43,7 +43,6 @@ var start = await sessionService.StartAsync(questionCount: 3);
 // UI-loop (Console-only)
 var score = 0;
 var asked = 0;
-
 foreach (var question in start.Questions)
 {
     asked++;
@@ -53,14 +52,14 @@ foreach (var question in start.Questions)
     var selectedCode = question.GetChoiceAt(pick - 1).Code;
 
     // Registrera svar i applikationen (handlers via SessionService)
-    var answerResult = await sessionService.AnswerAsync(start.SessionId, question.Code, selectedCode);
+    var answerResult = await sessionService.AnswerAsync(start.SessionsId, question.Code, selectedCode);
 
     System.Console.WriteLine(answerResult.IsCorrect ? "✔ Rätt!" : "✖ Fel.");
     if (answerResult.IsCorrect) score++;
     System.Console.WriteLine();
 }
 
-var finished = await sessionService.FinishAsync(start.SessionId);
-System.Console.WriteLine($"Klart! Poäng: {finished.Score}/{finished.AnsweredCount}");
+var finished = await sessionService.FinishAsync(start.SessionsId);
+System.Console.WriteLine($"Klart! Poäng: {finished.Score}/{finished.TotalQuestions} Dina poäng! {finished.Score}");
 System.Console.WriteLine("Tryck valfri tangent för att avsluta...");
 System.Console.ReadKey(intercept: true);
